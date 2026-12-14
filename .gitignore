@@ -1,2 +1,4 @@
 .dev
 .env
+secrets/
+srcs/.env
