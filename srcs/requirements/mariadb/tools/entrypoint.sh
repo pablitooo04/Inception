@@ -6,6 +6,7 @@ DB_PASSWORD=$(cat /run/secrets/db_password)
 DB_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
 
 # S'assurer que les dossiers appartiennent bien à l'utilisateur mysql
+mkdir -p /run/mysqld
 chown -R mysql:mysql /var/lib/mysql /run/mysqld
 
 # Initialisation uniquement si la base de données n'existe pas encore
