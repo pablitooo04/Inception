@@ -41,7 +41,7 @@ EOF
     mysqladmin -u root -p"${DB_ROOT_PASSWORD}" shutdown
     wait "$pid"
 
-    echo "Base de données MariaDB initialisée avec succès."
+    echo "MariaDB: successfully initialized."
 fi
 
 # Démarrage définitif de MariaDB au premier plan (PID 1)
