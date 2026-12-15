@@ -40,6 +40,12 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --role=author \
         --user_pass="${WP_USER_PASSWORD}" \
         --allow-root
+
+	wp config set WP_REDIS_HOST "redis" --allow-root --path=/var/www/html
+	wp config set WP_REDIS_PORT 6379 --raw --allow-root --path=/var/www/html
+	wp config set WP_CACHE true --raw --allow-root --path=/var/www/html
+	wp plugin install redis-cache --activate --allow-root --path=/var/www/html
+	wp redis enable --allow-root --path=/var/www/html
 fi
 
 # 3. Donner les droits à www-data sur tout le dossier WordPress
