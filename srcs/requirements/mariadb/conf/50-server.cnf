@@ -7,3 +7,5 @@ basedir                 = /usr
 datadir                 = /var/lib/mysql
 tmpdir                  = /tmp
 bind-address            = 0.0.0.0
+
+# source: https://exampleconfig.com/default/mariadb/etc-mysql-mariadb-conf-d-50-server-cnf

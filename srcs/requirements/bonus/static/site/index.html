@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Developer and user documentation for the Inception project.">
+  <title>Inception — Documentation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Inception<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#developer">Developer guide</a>
+      <a href="#user">User guide</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="intro">
+      <p class="eyebrow">PROJECT DOCUMENTATION</p>
+      <h1>Everything you need<br>to get started.</h1>
+      <p class="lead">Setup notes and practical instructions for the Inception stack.</p>
+    </section>
+
+    <div class="guides">
+      <article class="card" id="developer">
+        <p class="eyebrow">01 / BUILD &amp; CONFIGURE</p>
+        <h2>Developer guide</h2>
+        <p>Prepare the environment, configure secrets, and manage the Docker services.</p>
+
+        <h3>Requirements</h3>
+        <p>Install Docker Engine with the Compose plugin and GNU Make.</p>
+
+        <h3>Configure</h3>
+        <p>Create <code>srcs/.env</code> with the domain, database, WordPress, and FTP settings. Create <code>secrets/db_password.txt</code> and <code>secrets/db_root_password.txt</code> for the database passwords. Add your domain to <code>/etc/hosts</code> pointing to <code>127.0.0.1</code>.</p>
+
+        <h3>Run the stack</h3>
+        <pre><code>make       # build and start
+make ps    # show service status
+make logs  # follow logs
+make down  # stop and remove containers</code></pre>
+
+        <h3>Persistent data</h3>
+        <p>Database files are stored in <code>/home/$USER/data/mariadb</code>; WordPress files are stored in <code>/home/$USER/data/wordpress</code>. <code>make down</code> keeps this data. <code>make fclean</code> deletes it.</p>
+      </article>
+
+      <article class="card" id="user">
+        <p class="eyebrow">02 / USE THE SERVICES</p>
+        <h2>User guide</h2>
+        <p>The stack includes WordPress, MariaDB, Redis, Adminer, FTP, a static site, and cAdvisor.</p>
+
+        <h3>Start and stop</h3>
+        <p>Run <code>make</code> from the project directory to start. Use <code>make stop</code> to pause services, <code>make start</code> to resume, or <code>make down</code> to remove the containers.</p>
+
+        <h3>Open the services</h3>
+        <ul class="service-list">
+          <li><span>Website</span><code>https://your-domain</code></li>
+          <li><span>WordPress admin</span><code>/wp-admin</code></li>
+          <li><span>Adminer</span><code>/adminer</code></li>
+          <li><span>Static page</span><code>/static/</code></li>
+          <li><span>cAdvisor</span><code>/cadvisor/</code></li>
+        </ul>
+        <p>Replace <code>your-domain</code> with <code>DOMAIN_NAME</code> from <code>srcs/.env</code>. The HTTPS certificate is self-signed, so your browser may show a warning.</p>
+
+        <h3>Credentials and health</h3>
+        <p>WordPress and FTP credentials are configured in <code>srcs/.env</code>. Database passwords are in the two files under <code>secrets/</code>. Check services with <code>make ps</code> and inspect output with <code>make logs</code>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>Inception project documentation</footer>
+</body>
+</html>
